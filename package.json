@@ -1,0 +1,14 @@
+{
+  "name": "makefun-u-bryanphan-btc-tomorrow-the-sharpest-on-20261210-1xis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One-line BTC/USD close call for tomorrow, plus the catalyst that gets it there.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node main.ts"
+  },
+  "license": "MIT"
+}
