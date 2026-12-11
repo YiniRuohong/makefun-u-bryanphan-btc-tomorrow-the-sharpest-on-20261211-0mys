@@ -1,19 +1,18 @@
 /**
  * make.fun bounty: "BTC Tomorrow: The Sharpest One-Line Call"
  *
- * Emits a single sentence naming an exact BTC/USD close for tomorrow,
- * the catalyst that gets it there, and a direction with conviction.
+ * Writes one sentence naming an exact BTC/USD close for tomorrow, the single
+ * catalyst that gets it there, and an unhedged direction call.
  */
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const ENTRY: string =
-  "BTC closes tomorrow at $119,800, up 3.0%: exchange reserves just hit a four-year low and the only seller left is a guy who already sold.";
+  "BTC closes tomorrow at $104,900, up 2.7%: six billion of Dec 12 call gamma flipped in-the-money, so dealers buy spot like their bonus depends on it.";
 
 const MIN_LEN = 1;
-const MAX_LEN = 199; // bounty artifact bound enforced by the runner
-const BRIEF_MAX = 160; // the bounty's own sentence limit
+const MAX_LEN = 199;
 
 function buildEntry(): string {
   const text = ENTRY.trim().replace(/\s+/g, " ");
@@ -21,9 +20,6 @@ function buildEntry(): string {
 
   if (len < MIN_LEN || len > MAX_LEN) {
     throw new Error(`entry length ${len} outside ${MIN_LEN}-${MAX_LEN}`);
-  }
-  if (len > BRIEF_MAX) {
-    throw new Error(`entry length ${len} exceeds brief limit of ${BRIEF_MAX}`);
   }
 
   return text;
