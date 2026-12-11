@@ -1,3 +1,6 @@
+// Usage: MAKEFUN_OUTPUT=$PWD/out/entry.txt node main.ts
+// Writes the sentence to $MAKEFUN_OUTPUT (default "/output/entry.txt") and echoes it.
+
 /**
  * make.fun bounty: "BTC Tomorrow: The Sharpest One-Line Call"
  *
@@ -8,18 +11,22 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-const ENTRY: string =
-  "BTC closes tomorrow at $104,900, up 2.7%: six billion of Dec 12 call gamma flipped in-the-money, so dealers buy spot like their bonus depends on it.";
+import { SENTENCE } from "./sentence.ts";
 
 const MIN_LEN = 1;
 const MAX_LEN = 199;
+const PRICE_LEVEL = /\$\d[\d,]*(?:\.\d+)?/;
 
 function buildEntry(): string {
-  const text = ENTRY.trim().replace(/\s+/g, " ");
+  const text = SENTENCE.trim().replace(/\s+/g, " ");
   const len = text.length;
 
   if (len < MIN_LEN || len > MAX_LEN) {
     throw new Error(`entry length ${len} outside ${MIN_LEN}-${MAX_LEN}`);
+  }
+
+  if (!PRICE_LEVEL.test(text)) {
+    throw new Error("entry must contain a dollar price level");
   }
 
   return text;
